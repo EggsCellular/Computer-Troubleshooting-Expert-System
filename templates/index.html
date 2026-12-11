@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Troubleshooting Expert System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Main Problem Selection View -->
+        <div id="problem-selection" class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+            <div class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+                <!-- Header -->
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-600 rounded-2xl mb-4">
+                        <i class="fas fa-desktop text-white text-2xl"></i>
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-3">
+                        Computer Troubleshooting Expert System
+                    </h1>
+                    <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                        Get instant diagnosis and solutions for common computer problems
+                    </p>
+                </div>
+
+                <!-- Problem Selection Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <button class="problem-card" data-problem-id="1" data-color="blue">
+                        <div class="icon-wrapper bg-blue-500">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>Performance Issue</h3>
+                        <p>Computer running slow or sluggish</p>
+                    </button>
+
+                    <button class="problem-card" data-problem-id="2" data-color="yellow">
+                        <div class="icon-wrapper bg-yellow-500">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Power Issue</h3>
+                        <p>Computer not turning on</p>
+                    </button>
+
+                    <button class="problem-card" data-problem-id="3" data-color="green">
+                        <div class="icon-wrapper bg-green-500">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h3>Internet Connectivity</h3>
+                        <p>No internet or Wi-Fi problems</p>
+                    </button>
+
+                    <button class="problem-card" data-problem-id="4" data-color="orange">
+                        <div class="icon-wrapper bg-orange-500">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <h3>System Freezing</h3>
+                        <p>Computer freezes or becomes unresponsive</p>
+                    </button>
+
+                    <button class="problem-card" data-problem-id="5" data-color="purple">
+                        <div class="icon-wrapper bg-purple-500">
+                            <i class="fas fa-tv"></i>
+                        </div>
+                        <h3>Display Issue</h3>
+                        <p>No image or blank screen</p>
+                    </button>
+                </div>
+
+                <!-- Info Box -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 text-center">
+                    <h3 class="font-semibold text-blue-900 mb-2">How it works</h3>
+                    <p class="text-sm text-blue-800">
+                        Select your computer problem above, answer a few simple questions, and receive expert
+                        diagnosis and recommendations based on IT best practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Troubleshooting Wizard View -->
+        <div id="wizard-view" class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 hidden">
+            <div class="max-w-4xl mx-auto px-4 py-8 md:py-12">
+                <!-- Wizard Header -->
+                <div class="mb-8">
+                    <button id="back-button" class="mb-4 text-slate-600 hover:text-slate-900 flex items-center gap-2">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Problems</span>
+                    </button>
+                    <h2 id="wizard-title" class="text-2xl md:text-3xl font-bold text-slate-900"></h2>
+                </div>
+
+                <!-- Question Container -->
+                <div id="question-container" class="bg-white rounded-xl p-6 md:p-8 shadow-sm border border-slate-200 mb-6">
+                    <!-- Questions will be dynamically inserted here -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-4 justify-end">
+                    <button id="next-button" class="btn-primary">
+                        Next
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- Result Container -->
+                <div id="result-container" class="bg-white rounded-xl p-6 md:p-8 shadow-sm border border-slate-200 hidden">
+                    <h3 class="text-xl font-semibold text-slate-900 mb-4">Diagnosis Result</h3>
+                    <div id="result-content"></div>
+                    <button id="restart-button" class="btn-primary mt-6">
+                        <i class="fas fa-redo mr-2"></i>
+                        Start New Diagnosis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
